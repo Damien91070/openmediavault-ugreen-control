@@ -1,0 +1,7 @@
+version: "1.0"
+type: navigation-item
+data:
+  path: "system.ugreencontrol.leds"
+  text: _("LEDs")
+  icon: "mdi:led-on"
+  url: "/system/ugreencontrol/leds"

@@ -1,7 +1,7 @@
 version: "1.0"
 type: component
 data:
-  name: omv-services-ugreencontrol-datatable-page
+  name: omv-system-ugreencontrol-datatable-page
   type: datatablePage
   config:
     stateId: 7ed329cb-5e2e-472e-898e-a301e94825df
