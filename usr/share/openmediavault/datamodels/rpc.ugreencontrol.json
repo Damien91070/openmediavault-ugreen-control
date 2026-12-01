@@ -1,0 +1,21 @@
+[
+  {
+    "type": "rpc",
+    "id": "rpc.ugreencontrol.command",
+    "params": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "enum": [
+            "day",
+            "night",
+            "off",
+            "restart"
+          ],
+          "required": true
+        }
+      }
+    }
+  }
+]

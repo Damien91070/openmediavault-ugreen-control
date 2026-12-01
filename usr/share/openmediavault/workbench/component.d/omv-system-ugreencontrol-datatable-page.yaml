@@ -1,0 +1,93 @@
+version: "1.0"
+type: component
+data:
+  name: omv-system-ugreencontrol-datatable-page
+  type: datatablePage
+  config:
+    stateId: 7ed329cb-5e2e-472e-898e-a301e94825df
+    autoReload: false
+    rowId: name
+    hasSearchField: false
+    columns:
+      - name: _("Component")
+        prop: name
+        flexGrow: 3
+        sortable: false
+      - name: _("Status")
+        prop: state
+        flexGrow: 1
+        sortable: false
+    store:
+      proxy:
+        service: UgreenControl
+        get:
+          method: enumerateStatus
+    actions:
+      - type: iconButton
+        icon: mdi:weather-sunny
+        tooltip: _("Day mode")
+        confirmationDialogConfig:
+          template: confirmation
+          message: _("Enable DAY mode?")
+        execute:
+          type: taskDialog
+          taskDialog:
+            config:
+              title: _("Day mode")
+              startOnInit: true
+              request:
+                service: UgreenControl
+                method: doCommand
+                params:
+                  command: "day"
+      - type: iconButton
+        icon: mdi:weather-night
+        tooltip: _("Night mode")
+        confirmationDialogConfig:
+          template: confirmation
+          message: _("Enable NIGHT mode? LED monitoring will stop.")
+        execute:
+          type: taskDialog
+          taskDialog:
+            config:
+              title: _("Night mode")
+              startOnInit: true
+              request:
+                service: UgreenControl
+                method: doCommand
+                params:
+                  command: "night"
+      - type: iconButton
+        icon: mdi:lightbulb-off-outline
+        tooltip: _("Turn LEDs off")
+        confirmationDialogConfig:
+          template: confirmation
+          message: _("Switch all LEDs OFF? LED monitoring will stop.")
+        execute:
+          type: taskDialog
+          taskDialog:
+            config:
+              title: _("Turn LEDs off")
+              startOnInit: true
+              request:
+                service: UgreenControl
+                method: doCommand
+                params:
+                  command: "off"
+      - type: iconButton
+        icon: mdi:restart
+        tooltip: _("Reapply saved LED mode")
+        confirmationDialogConfig:
+          template: confirmation
+          message: _("Reapply the saved mode?")
+        execute:
+          type: taskDialog
+          taskDialog:
+            config:
+              title: _("Reapply saved LED mode")
+              startOnInit: true
+              request:
+                service: UgreenControl
+                method: doCommand
+                params:
+                  command: "restart"
