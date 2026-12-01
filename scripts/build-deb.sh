@@ -3,6 +3,7 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 version="0.1.0-1"
 staging="$(mktemp -d)"
+chmod 0755 "$staging"
 trap 'rm -rf "$staging"' EXIT
 mkdir -p "$staging/DEBIAN" "$root/dist" "$staging/usr/share/doc/openmediavault-ugreen-control"
 cp -a "$root/usr/." "$staging/usr/"
