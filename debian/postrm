@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+case "$1" in
+    remove|purge) dpkg-trigger update-workbench ;;
+esac
+exit 0
