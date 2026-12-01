@@ -1,7 +1,7 @@
 version: "1.0"
 type: component
 data:
-  name: omv-system-ugreencontrol-datatable-page
+  name: omv-system-ugreenledcontrol-datatable-page
   type: datatablePage
   config:
     stateId: 7ed329cb-5e2e-472e-898e-a301e94825df
@@ -19,7 +19,7 @@ data:
         sortable: false
     store:
       proxy:
-        service: UgreenControl
+        service: UgreenLedControl
         get:
           method: enumerateStatus
     actions:
@@ -36,7 +36,7 @@ data:
               title: _("Day mode")
               startOnInit: true
               request:
-                service: UgreenControl
+                service: UgreenLedControl
                 method: doCommand
                 params:
                   command: "day"
@@ -53,7 +53,7 @@ data:
               title: _("Night mode")
               startOnInit: true
               request:
-                service: UgreenControl
+                service: UgreenLedControl
                 method: doCommand
                 params:
                   command: "night"
@@ -70,7 +70,7 @@ data:
               title: _("Turn LEDs off")
               startOnInit: true
               request:
-                service: UgreenControl
+                service: UgreenLedControl
                 method: doCommand
                 params:
                   command: "off"
@@ -87,7 +87,7 @@ data:
               title: _("Reapply saved LED mode")
               startOnInit: true
               request:
-                service: UgreenControl
+                service: UgreenLedControl
                 method: doCommand
                 params:
                   command: "restart"

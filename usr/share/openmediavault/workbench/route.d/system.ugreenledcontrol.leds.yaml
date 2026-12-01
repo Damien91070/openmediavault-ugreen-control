@@ -1,0 +1,6 @@
+version: "1.0"
+type: route
+data:
+  url: "/system/ugreenledcontrol/leds"
+  title: _("LEDs")
+  component: omv-system-ugreenledcontrol-datatable-page

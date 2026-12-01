@@ -1,10 +1,10 @@
 <?php
 // SPDX-License-Identifier: GPL-3.0-only
-class OMVRpcServiceUgreenControl extends \OMV\Rpc\ServiceAbstract
+class OMVRpcServiceUgreenLedControl extends \OMV\Rpc\ServiceAbstract
 {
     private const CONTROL = '/usr/sbin/ugreen-led-control';
     private const COMMANDS = ['day', 'night', 'off', 'restart'];
-    public function getName() { return 'UgreenControl'; }
+    public function getName() { return 'UgreenLedControl'; }
     public function initialize() {
         $this->registerMethod('enumerateStatus');
         $this->registerMethod('doCommand');
@@ -35,7 +35,7 @@ class OMVRpcServiceUgreenControl extends \OMV\Rpc\ServiceAbstract
     }
     public function doCommand($params, $context) {
         $this->validateMethodContext($context, ['role' => OMV_ROLE_ADMINISTRATOR]);
-        $this->validateMethodParams($params, 'rpc.ugreencontrol.command');
+        $this->validateMethodParams($params, 'rpc.ugreenledcontrol.command');
         $action = $params['command'];
         if (!in_array($action, self::COMMANDS, true) || !is_executable(self::CONTROL)) {
             throw new \OMV\Exception('Unsupported LED command or missing controller.');

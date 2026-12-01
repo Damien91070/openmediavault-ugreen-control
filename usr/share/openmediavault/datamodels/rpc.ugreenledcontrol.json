@@ -1,7 +1,7 @@
 [
   {
     "type": "rpc",
-    "id": "rpc.ugreencontrol.command",
+    "id": "rpc.ugreenledcontrol.command",
     "params": {
       "type": "object",
       "properties": {
