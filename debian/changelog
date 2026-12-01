@@ -1,0 +1,7 @@
+openmediavault-ugreen-led-control (1.0.0-1) unstable; urgency=medium
+
+  * Stabilize the original LED mode and status interface.
+  * Use LED-specific package, RPC and Workbench identifiers.
+  * Preserve compatibility with the independent LED runtime.
+
+ -- Damien91070 <root@localhost>  Tue, 01 Dec 2026 19:00:00 +0000

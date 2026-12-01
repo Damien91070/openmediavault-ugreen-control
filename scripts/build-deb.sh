@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-version="0.1.0-4"
+version="1.0.0-1"
 staging="$(mktemp -d)"
 chmod 0755 "$staging"
 trap 'rm -rf "$staging"' EXIT
 mkdir -p "$staging/DEBIAN" "$root/dist" "$staging/usr/share/doc/openmediavault-ugreen-led-control"
 cp -a "$root/usr/." "$staging/usr/"
+gzip -n -9 -c "$root/debian/changelog" > "$staging/usr/share/doc/openmediavault-ugreen-led-control/changelog.Debian.gz"
 cp "$root/LICENSE" "$staging/usr/share/doc/openmediavault-ugreen-led-control/copyright"
 cat > "$staging/DEBIAN/control" <<CONTROL
 Package: openmediavault-ugreen-led-control
