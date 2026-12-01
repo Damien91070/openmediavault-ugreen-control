@@ -3,5 +3,5 @@ type: navigation-item
 data:
   path: "system.ugreencontrol"
   text: _("UGREEN Control")
-  icon: "mdi:chip"
+  icon: "mdi:led-on"
   url: "/system/ugreencontrol"

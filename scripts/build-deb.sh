@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-version="0.1.0-2"
+version="0.1.0-3"
 staging="$(mktemp -d)"
 chmod 0755 "$staging"
 trap 'rm -rf "$staging"' EXIT

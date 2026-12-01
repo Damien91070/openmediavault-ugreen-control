@@ -10,7 +10,7 @@ Administrator-only DAY, NIGHT, OFF and RESTART actions and live status of the ex
 
 ```bash
 bash scripts/build-deb.sh
-apt -s install ./dist/openmediavault-ugreen-control_0.1.0-2_all.deb
+apt -s install ./dist/openmediavault-ugreen-control_0.1.0-3_all.deb
 ```
 
 Review the simulation before installing on a test system. Navigate to System → UGREEN Control → LEDs. Refresh after each action. NIGHT and OFF stop the existing LED monitoring services. Restore DAY after testing.
